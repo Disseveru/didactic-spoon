@@ -4,7 +4,13 @@
   "description": "L2 liquidation dashboard and Instadapp flash-loan execution toolkit",
   "type": "module",
   "main": "dist/server.js",
+  "packageManager": "npm@10.9.4",
+  "engines": {
+    "node": ">=22 <23",
+    "npm": ">=10"
+  },
   "scripts": {
+    "setup:cloud": "npm ci --include=dev --no-audit --no-fund",
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "build": "tsc -p tsconfig.json",

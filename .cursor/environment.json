@@ -1,0 +1,9 @@
+{
+  "baseImage": "ghcr.io/cursor-images/node-22:latest",
+  "install": "if [ -f package-lock.json ]; then npm ci --include=dev --no-audit --no-fund; else npm install --include=dev --no-audit --no-fund; fi",
+  "start": "npm run check",
+  "persistedDirectories": ["node_modules", ".npm"],
+  "env": {
+    "NODE_ENV": "development"
+  }
+}

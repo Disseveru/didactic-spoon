@@ -50,6 +50,17 @@ Open:
 
 - `http://localhost:3000`
 
+## Cloud agent environment defaults
+
+This repo now includes `.cursor/environment.json` with:
+
+- Node 22 base image
+- idempotent dependency preinstall (`npm ci`)
+- dev dependency availability (`typescript`, `tsx`, `@types/*`)
+- startup health check (`npm run check`)
+
+This allows cloud agents to run `npm run check` and `npm run start` immediately after boot.
+
 ## API endpoints
 
 - `GET /api/health`
