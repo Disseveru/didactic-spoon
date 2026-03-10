@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instadapp L2 Liquidation Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Instadapp L2 Liquidation Dashboard</h1>
+      <p class="subtle">
+        Safe mode by default: scans + dry-run flash-loan transaction assembly. Live execution is opt-in.
+      </p>
+
+      <section class="card">
+        <h2>Scanner</h2>
+        <div class="row">
+          <label for="chain">Chain</label>
+          <select id="chain">
+            <option value="">All L2s</option>
+            <option value="arbitrum">Arbitrum</option>
+            <option value="optimism">Optimism</option>
+            <option value="base">Base</option>
+            <option value="polygon">Polygon</option>
+          </select>
+          <label for="limit">Limit</label>
+          <input id="limit" type="number" value="10" min="1" max="100" />
+          <button id="scan">Scan opportunities</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Execution</h2>
+        <div class="row">
+          <label for="opportunityId">Opportunity ID</label>
+          <input id="opportunityId" placeholder="Paste from table below" />
+        </div>
+        <div class="row">
+          <label for="dryRun">Dry run</label>
+          <input id="dryRun" type="checkbox" checked />
+        </div>
+        <label for="userSpells">Optional custom liquidation spells (JSON array)</label>
+        <textarea
+          id="userSpells"
+          rows="5"
+          placeholder='[{"connector":"AAVE-V3-A","method":"...", "args":[...]}]'
+        ></textarea>
+        <button id="execute">Execute</button>
+      </section>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <pre id="summary">Loading...</pre>
+      </section>
+
+      <section class="card">
+        <h2>Opportunities</h2>
+        <div class="table-wrap">
+          <table id="opportunitiesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Chain</th>
+                <th>HF</th>
+                <th>Expected Profit (USD)</th>
+                <th>Debt Token</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Execution Log</h2>
+        <div class="table-wrap">
+          <table id="executionsTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Chain</th>
+                <th>Opportunity</th>
+                <th>Estimated Profit</th>
+                <th>Tx Hash</th>
+                <th>Message</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Instadapp SDK Notes</h2>
+        <ul id="knowledge"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
